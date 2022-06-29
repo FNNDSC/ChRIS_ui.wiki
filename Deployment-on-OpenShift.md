@@ -8,10 +8,9 @@ oc import-image nodejs:16 --from=quay.io/fedora/nodejs-16 --confirm
 # given a Github repo URL, create a BuildConfig, Deployment, Service,
 # and start a build.
 oc new-app nodejs:16~https://github.com/FNNDSC/ChRIS_ui.git
-# After this command, I had to manually set the build environment variables
+# Figure out how to set environment variables
 # e.g. REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/
-# from the UI, and also set the git ref (branch name) to "s2i",
-# other stuff like `runPolicy: SerialLatestOnly`
+# and other stuff like the BuildConfig's `runPolicy: SerialLatestOnly`
 
 # Step 3: increase memory limit
 # Default limit is 2Gi mem, it needs to be increased
