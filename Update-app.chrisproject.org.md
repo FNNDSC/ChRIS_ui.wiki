@@ -9,3 +9,7 @@ git tag -d app-chrisproject-org
 git tag app-chrisproject-org
 git push -f --tags
 ```
+
+## About next.chrisproject.org
+
+*master* branch is automatically deployed to https://next.chrisproject.org — no action necessary.
