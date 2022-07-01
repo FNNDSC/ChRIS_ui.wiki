@@ -1,6 +1,6 @@
 The deployment of *ChRIS_ui* on https://app.chrisproject.org is managed by an Openshift BuildConfig.
 
-https://console-openshift-console.apps.ocp-prod.massopen.cloud/k8s/ns/fnndsc/buildconfigs/acpo
+https://console-openshift-console.apps.ocp-prod.massopen.cloud/k8s/ns/chris-public/buildconfigs
 
 To update/redeploy the application, push the `app-chrisproject-org` git tag.
 
