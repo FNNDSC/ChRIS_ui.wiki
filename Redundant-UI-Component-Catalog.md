@@ -1,4 +1,4 @@
-== Plugin Listings
+## Plugin Listings
 
 1. Blah blah this is redundant blah
 
