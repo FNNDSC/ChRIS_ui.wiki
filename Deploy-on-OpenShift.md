@@ -27,3 +27,7 @@ oc patch bc/chrisui --patch '{"spec":{"resources":{"limits":{"memory":"8Gi"}}}}'
 
 # Step 6: create route
 ```
+
+### Known Problems
+
+It seems like [print_version.sh](https://github.com/FNNDSC/ChRIS_ui/blob/master/print_version.sh) doesn't work unless you manually specify a git ref for your BuildConfig. You should be doing so anyways, e.g. `refs/heads/master` or `refs/tags/freeze-chrisproject-org`
