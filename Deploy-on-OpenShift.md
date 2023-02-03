@@ -1,13 +1,13 @@
 ```shell
 # Step 1: create "ImageStream"
 # This indicates which image we want to use for s2i
-oc import-image nodejs:16 --from=quay.io/fedora/nodejs-16 --confirm
+oc import-image nodejs:18 --from=quay.io/fedora/nodejs-18 --confirm
 
 # Step 2: create BuildConfig and Deployment
 # the command `oc new-app` attempts to do almost everything:
 # given a Github repo URL, create a BuildConfig, Deployment, Service,
 # and start a build.
-oc new-app nodejs:16~https://github.com/FNNDSC/ChRIS_ui.git
+oc new-app nodejs:18~https://github.com/FNNDSC/ChRIS_ui.git
 # Figure out how to set environment variables
 # e.g. REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/
 # and other stuff like the BuildConfig's `runPolicy: SerialLatestOnly`
