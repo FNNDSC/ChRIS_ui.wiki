@@ -8,11 +8,8 @@ oc import-image nodejs:18 --from=quay.io/fedora/nodejs-18 --confirm
 # given a Github repo URL, create a BuildConfig, Deployment, Service,
 # and start a build.
 oc new-app --name chrisui \
-    --build-env=npm_config_legacy_peer_deps=true \
     --build-env=REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/ \
     nodejs:18~https://github.com/FNNDSC/ChRIS_ui.git
-# Figure out how to set environment variables
-# e.g. REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/
 # and other stuff like the BuildConfig's `runPolicy: SerialLatestOnly`
 
 # Step 3: increase memory limit
