@@ -11,11 +11,10 @@ oc new-app --name chrisui \
     --build-env=REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/ \
     --build-env=REACT_APP_PFDCM_URL=https://pfdcm-hosting-of-medical-image-analysis-platform-dcb83b.apps.shift.nerc.mghpcc.org/api/v1/about/ \
     nodejs:18~https://github.com/FNNDSC/ChRIS_ui.git
-# and other stuff like the BuildConfig's `runPolicy: SerialLatestOnly`
 
-# Step 3: increase memory limit
+# Step 3: increase memory limit and change runPolicy
 # Default limit is 2Gi mem, it needs to be increased
-oc patch bc/chrisui --patch '{"spec":{"resources":{"limits":{"memory":"8Gi"}}}}'
+oc patch bc/chrisui --patch '{"spec":{"resources":{"limits":{"memory":"8Gi"}}, "runPolicy": "SerialLatestOnly"}}'
 
 # Step 4: add webhook to Github project
 # https://docs.openshift.com/container-platform/4.7/cicd/builds/triggering-builds-build-hooks.html
