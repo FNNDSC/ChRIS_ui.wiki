@@ -9,6 +9,7 @@ oc import-image nodejs:18 --from=quay.io/fedora/nodejs-18 --confirm
 # and start a build.
 oc new-app --name chrisui \
     --build-env=REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/ \
+    --build-env=REACT_APP_PFDCM_URL=https://pfdcm-hosting-of-medical-image-analysis-platform-dcb83b.apps.shift.nerc.mghpcc.org/api/v1/about/ \
     nodejs:18~https://github.com/FNNDSC/ChRIS_ui.git
 # and other stuff like the BuildConfig's `runPolicy: SerialLatestOnly`
 
