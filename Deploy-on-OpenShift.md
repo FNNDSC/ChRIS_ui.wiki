@@ -8,15 +8,17 @@ oc import-image nodejs:18 --from=quay.io/fedora/nodejs-18 --confirm
 # given a Github repo URL, create a BuildConfig, Deployment, Service,
 # and start a build.
 oc new-app --name chrisui \
-    --build-env=REACT_APP_CHRIS_UI_URL=https://cube.chrisproject.org/api/v1/ \
-    --build-env=REACT_APP_PFDCM_URL=https://pfdcm-hosting-of-medical-image-analysis-platform-dcb83b.apps.shift.nerc.mghpcc.org/api/v1/about/ \
+    --build-env=VITE_CHRIS_UI_URL='https://cube.chrisproject.org/api/v1/' \
+    --build-env=VITE_CHRIS_UI_USERS_URL='https://cube.chrisproject.org/api/v1/users/' \
+    --build-env=VITE_CHRIS_UI_AUTH_URL='https://cube.chrisproject.org/api/v1/auth-token/' \
+    --build-env=VITE_PFDCM_URL='https://pfdcm-hosting-of-medical-image-analysis-platform-dcb83b.apps.shift.nerc.mghpcc.org/api/v1/about/' \
     nodejs:18~https://github.com/FNNDSC/ChRIS_ui.git
 
 # Step 3: configure the build with some important options
-# - Default limit is 2Gi mem, it needs to be increased to 8Gi
+# - Default limit is 2Gi mem, which is enough, but a little more won't hurt.
 # - Set RunPolicy=SerialLatestOnly
 # - Set ref=master, so that full commit history is cloned for the sake of being able to generate the version string. See https://github.com/FNNDSC/ChRIS_ui/pull/508
-oc patch bc/chrisui --patch '{"spec":{"resources":{"limits":{"memory":"8Gi"}},"runPolicy":"SerialLatestOnly","source":{"git":{"ref":"master"}}}}'
+oc patch bc/chrisui --patch '{"spec":{"resources":{"limits":{"memory":"4Gi"}},"runPolicy":"SerialLatestOnly","source":{"git":{"ref":"master"}}}}'
 
 # Step 4: add webhook to Github project
 # https://docs.openshift.com/container-platform/4.7/cicd/builds/triggering-builds-build-hooks.html
