@@ -1,7 +1,7 @@
 ```shell
 # Step 1: create "ImageStream"
 # This indicates which image we want to use for s2i
-oc import-image nodejs:18 --from=quay.io/fedora/nodejs-18 --confirm
+oc import-image nodejs:20 --from=quay.io/fedora/nodejs-20 --confirm
 
 # Step 2: create BuildConfig and Deployment
 # the command `oc new-app` attempts to do almost everything:
