@@ -12,7 +12,7 @@ oc new-app --name chrisui \
     --build-env=VITE_CHRIS_UI_USERS_URL='https://cube.chrisproject.org/api/v1/users/' \
     --build-env=VITE_CHRIS_UI_AUTH_URL='https://cube.chrisproject.org/api/v1/auth-token/' \
     --build-env=VITE_PFDCM_URL='https://pfdcm-hosting-of-medical-image-analysis-platform-dcb83b.apps.shift.nerc.mghpcc.org/api/v1/about/' \
-    nodejs:18~https://github.com/FNNDSC/ChRIS_ui.git
+    nodejs:20~https://github.com/FNNDSC/ChRIS_ui.git
 
 # Step 3: configure the build with some important options
 # - Default limit is 2Gi mem, which is enough, but a little more won't hurt.
