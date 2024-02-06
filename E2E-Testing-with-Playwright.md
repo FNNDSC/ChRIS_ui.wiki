@@ -1,3 +1,17 @@
+## Running Tests
+
+Run all tests:
+
+```shell
+npm run test:e2e
+```
+
+Or, use a GUI to run tests one-by-one:
+
+```shell
+npm run test:ui
+```
+
 ## Patternfly Page Sidebar on Mobile
 
 ```typescript
