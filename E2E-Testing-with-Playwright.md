@@ -51,6 +51,8 @@ Persistent data should be created by the `chrisui` user account as public feeds.
 ## Helper Functions
 
 - Use [Faker.js](https://fakerjs.dev/) to generate random fake data, e.g. names.
+- Skip test depending on which browser or `isMobile`: see https://playwright.dev/docs/api/class-test#test-skip-3
+
 
 ## Patternfly Page Sidebar on Mobile
 
