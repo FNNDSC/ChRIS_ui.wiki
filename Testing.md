@@ -1,6 +1,6 @@
 ## Patternfly Page Sidebar on Mobile
 
-```
+```ts
 import { test, expect, Page } from "./fixtures";
 
 /**
