@@ -33,13 +33,13 @@ npm run test:codegen
 For tests which require being logged in, use
 
 ```typescript
-import { test, expect } from "./fixtures/loggedIn.ts";
+import { test, expect } from "./fixtures/loggedIn";
 ```
 
 For tests which require being not logged in, use
 
 ```typescript
-import { test, expect } from "./fixtures/notLoggedIn.ts";
+import { test, expect } from "./fixtures/notLoggedIn";
 ```
 
 The fixtures in `./fixtures/loggedIn.ts` create new user accounts for each test worker.
