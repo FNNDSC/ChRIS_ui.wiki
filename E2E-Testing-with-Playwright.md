@@ -83,3 +83,11 @@ test("Retrieve a single study and create a feed", async ({ page, baseURL }) => {
   // -- snip --
 });
 ```
+
+You can use the Playwright UI with a "local" backend by running
+
+```shell
+npm run test:ui:local
+```
+
+It is important that you re-run `npm run minichris:wipe` before each stateful test.
